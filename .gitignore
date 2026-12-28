@@ -1,0 +1,22 @@
+# weights and everything that is created at run time
+/models/
+/hf/
+/home/
+/cache/
+/venv/
+/.venv/
+/out/
+*.weights
+*.safetensors
+*.gguf
+*.npz
+*.log
+.env
+
+__pycache__/
+*.pyc
+
+# compiled kernels are part of the repository
+!/fastpf/bin/
+!/fastdec/build/
+!*.cubin

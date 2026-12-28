@@ -1,0 +1,72 @@
+Neutrino-2 on one GeForce RTX card (Windows)
+Copyright 2026 the contributors of this repository
+
+The code in this repository is licensed under the Apache License, Version 2.0 (see LICENSE).
+One data file, fastpf/attn/bal_p.npy, is not under that license (see "Data computed from the model" below).
+
+Unofficial work. Not affiliated with or endorsed by Fermion Research or NVIDIA.
+"Neutrino" and "Fermion Research" are trademarks of Fermion Research, Inc. They are used only to name the model,
+its runtime and their origin.
+
+------------------------------------------------------------------------------------------------------
+Code taken from another project
+------------------------------------------------------------------------------------------------------
+Parts of these files were taken from the NemoChonk GB10 engine (files csrc_gb10/tpf/tpf_common.cuh and
+csrc_gb10/tpf/tpf_gemm.cuh), Copyright 2026 NemoChonk GB10 contributors, licensed under the Apache License,
+Version 2.0, and were changed:
+
+    fastpf/common.cuh, fastpf/mixgate/common.cuh, fastpf/proj/common.cuh
+        wrappers for cp.async, mbarrier and ldmatrix, and rounding to 8-bit integers
+    fastpf/moe/moe.cu
+        helper functions for mbarrier and cp.async
+    fastpf/gemm.cu, fastpf/rg.cu, fastpf/proj/pj.cu
+        the ring of stages in shared memory and its hand-over with mbarrier
+
+------------------------------------------------------------------------------------------------------
+Method taken from another project
+------------------------------------------------------------------------------------------------------
+The method for the relative position bias in fastpf/attn and fastpf/attn3 (a product with a table of distances,
+then a shift per row) follows NInfer, Copyright the NInfer authors, licensed under the Apache License,
+Version 2.0. No code of NInfer is included.
+
+------------------------------------------------------------------------------------------------------
+Data computed from the model
+------------------------------------------------------------------------------------------------------
+fastpf/attn/bal_p.npy holds scales computed from activations of Neutrino-2, Copyright (c) 2026 Fermion Research, Inc.
+It is treated here as a Derivative under the Fermion Community License, version 1.1, and not as part of the code under
+the Apache License. Everyone who receives this file receives it under that license.
+
+    What was done: the model read 6,000 tokens of text. The root mean square (RMS) of the queries, keys and values
+    was measured per pass, key/value head and dimension in three of the six blocks. The file holds sqrt(RMS of the
+    queries / RMS of the keys) for the keys, 1 / RMS for the values, and the reciprocals of both. It contains no
+    weights and no text.
+
+    License text and notice, unchanged copies: licenses/LICENSE-NEUTRINO-2.md, licenses/NOTICE-NEUTRINO-2
+
+------------------------------------------------------------------------------------------------------
+Constants that describe formats of the runtime
+------------------------------------------------------------------------------------------------------
+These constants describe formats of the fermion-research runtime, Copyright 2026 Fermion Research, licensed under the
+Apache License, Version 2.0:
+
+    fastdec/gemv1.cuh (M4, M5)
+        levels of the 4-bit and 5-bit weights
+    fastpf/attn/fkdec.cu (LM4, LM2), fastdec/attn1.cu (M4, M2)
+        levels of the compressed KV cache "fkv5", and the constants of its sign function
+    fastdec/trellis.cuh, fastdec/trellis5.cuh, fastdec/w4.py, fastpf/moe/moe.cu
+        hash constants of the trellis code
+
+------------------------------------------------------------------------------------------------------
+Software and data that are needed but not included
+------------------------------------------------------------------------------------------------------
+fermion-research (the runtime that this code extends)
+    Copyright 2026 Fermion Research. Licensed under the Apache License, Version 2.0, except for the parts named
+    in the NOTICE file of that package. Nothing of it is included here. It is installed with pip.
+
+Neutrino-2 (model weights, draft head and tokenizer)
+    Copyright (c) 2026 Fermion Research, Inc. Licensed under the Fermion Community License, version 1.1.
+    Not included here. Get them from the official source and follow that license, also for commercial use.
+    According to its notice, the model is derived from Inkling-2-Mini by Thinking Machines Lab, licensed under
+    the Apache License, Version 2.0.
+
+Powered by Neutrino, Fermion Research

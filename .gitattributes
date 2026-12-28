@@ -1,0 +1,5 @@
+* text=auto eol=lf
+*.cmd text eol=crlf
+*.cubin binary
+*.npy binary
+/licenses/* -text
